@@ -6,14 +6,15 @@ The below example shows a basic example of writing and reading metadata (in this
 
 ```python
 import arcticdb as adb
+import pandas as pd
 # This example assumes the below variables (host, bucket, access, secret) are validly set
-ac = adb.Arctic(f"s3://{HOST}:{BUCKET}?access={ACCESS}&secret={SECRET})
+ac = adb.Arctic(f"s3://{HOST}:{BUCKET}?access={ACCESS}&secret={SECRET}")
 library = "my_library"
 
 if library not in ac.list_libraries():
     ac.create_library(library)
 
-library = ac[library]
+lib = ac[library]
 
 metadata = {
     "This": "is",
@@ -72,20 +73,21 @@ We can do this using the following code:
 import glob
 import datetime
 import arcticdb as adb
+import pandas as pd
 
 # This example assumes the below variables (host, bucket, access, secret) are validly set
-ac = adb.Arctic(f"s3://{HOST}:{BUCKET}?access={ACCESS}&secret={SECRET})
+ac = adb.Arctic(f"s3://{HOST}:{BUCKET}?access={ACCESS}&secret={SECRET}")
 library = "my_library"
 
 if library not in ac.list_libraries():
     ac.create_library(library)
 
-library = ac[library]
+lib = ac[library]
 
-file_names = glob.glob('*.csv')  # returns ['data-2004-01-01.csv', 'data-2004-01-02.csv', 'data-2004-01-03.csv']
+file_names = sorted(glob.glob('data-*.csv'))  # returns ['data-2004-01-01.csv', 'data-2004-01-02.csv', 'data-2004-01-03.csv']
 
 for i, name in enumerate(file_names):
-    data = pd.read_csv('name')
+    data = pd.read_csv(name)
     date = datetime.datetime.strptime(name[5:][:-4], '%Y-%m-%d')
 
     if i == 0:
@@ -98,6 +100,8 @@ We'll now use this to read the data along the vendor-provided timeline - that is
 
 ```python
 # Continuing from the previous code snippet
+from bisect import bisect_right
+
 metadata = [
     (v["version"], lib.read_metadata("symbol", as_of=v["version"]).metadata.get("vendor_date"))
     for v in lib.list_versions("symbol")

@@ -30,7 +30,7 @@ import pandas as pd
 
 ac_lmdb = adb.Arctic('lmdb:///somedir/tmpfs_mount_point')
 lib = ac_lmdb.get_library('lib', create_if_missing=True)
-lib.write('symbol', pd.DataFrame({'a': [1, 2, 3]})
+lib.write('symbol', pd.DataFrame({'a': [1, 2, 3]}))
 print(lib.read('symbol').data)
 ```
 

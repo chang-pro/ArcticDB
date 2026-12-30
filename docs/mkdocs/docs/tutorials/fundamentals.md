@@ -21,7 +21,7 @@ Connect to your storage:
 # Connect using defined keys
 ac = adb.Arctic('s3s://s3.eu-west-2.amazonaws.com:arctic-test-aws?access=<access key>&secret=<secret key>')
 # Leave AWS SDK to work out auth details 
-ac = adb.Arctic('s3s://s3.eu-west-2.amazonaws.com:arctic-test-aws?aws_auth=true)
+ac = adb.Arctic('s3s://s3.eu-west-2.amazonaws.com:arctic-test-aws?aws_auth=true')
 ```
 
 For more information on how the AWS SDK configures authentication without utilising defined keys, please see the [AWS documentation](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html).
